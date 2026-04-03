@@ -1,16 +1,149 @@
-# React + Vite
+#  Currency Converter App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and modern **Currency Converter Web App** built using **React.js**. This application allows users to convert currencies in real-time using live exchange rates fetched from an external API.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
 
-## React Compiler
+*  Convert between multiple currencies
+*  Real-time exchange rates using API
+*  Swap currencies instantly
+*  Fast and responsive UI
+*  Reusable components
+*  Custom React Hook for API handling
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+* **React.js**
+* **JavaScript (ES6+)**
+* **Tailwind CSS**
+* **Custom Hooks**
+* **REST API (Currency API)**
+
+---
+
+## 📡 API Integration
+
+This project uses a free currency API:
+
+```
+https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/{currency}.json
+```
+
+### How it works:
+
+* The app sends a request based on the selected **base currency**
+* API returns exchange rates of all currencies relative to it
+* Data is stored and used for conversion
+
+---
+
+## 🧠 Custom Hook (useCurrencyHook)
+
+A custom React hook is used to fetch and manage API data.
+
+### Purpose:
+
+* Separate API logic from UI
+* Make code reusable and clean
+
+### Example:
+
+```javascript
+const data = useCurrencyHook("usd");
+```
+
+### What it does:
+
+* Fetches currency data when currency changes
+* Stores response in state
+* Returns exchange rates object
+
+---
+
+## 🔁 Conversion Logic
+
+```javascript
+convertedAmount = amount * currencyData[to]
+```
+
+* `amount` → user input
+* `currencyData[to]` → exchange rate
+* Result is displayed instantly
+
+---
+
+## 🧩 Components
+
+### 1. InputBox
+
+* Handles user input
+* Dropdown for currency selection
+
+### 2. App
+
+* Main logic
+* State management
+* API integration
+* Conversion handling
+
+---
+
+## 🔄 Swap Feature
+
+Easily switch between currencies:
+
+```javascript
+setFrom(to);
+setTo(from);
+```
+
+---
+
+## 📂 Folder Structure
+
+```
+src/
+│
+├── components/
+│   └── Inputbox.jsx
+│
+├── hooks/
+│   └── useCurrencyHook.js
+│
+├── App.jsx
+└── main.jsx
+```
+
+---
+
+## ⚠️ Error Handling
+
+* Try/catch used for API calls
+* Prevents app crash on network failure
+
+---
+
+## 🧪 Future Improvements
+
+*  Auto conversion (without button click)
+*  Historical data charts
+*  Multiple language support
+*  Better UI/UX
+
+---
+
+## 🙌 Author
+
+**Ahsan Mudassar**
+
+---
+
+## ⭐ Support
+
+If you like this project, give it a ⭐ on GitHub!
+
+---
